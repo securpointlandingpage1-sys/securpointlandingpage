@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SecurPoint – Protection That Brings Peace of Mind</title>
+  <meta name="description" content="Secure your valuable assets with SecurPoint's advanced verification platform. Prevent theft and unauthorized resale with unique digital IDs.">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+    :root{--green-50:#ecfdf5;--green-100:#d1fae5;--green-500:#10b981;--green-600:#059669;--green-700:#047857;--green-800:#065f46;--green-900:#064e3b;--white:#ffffff;--gray-50:#f9fafb;--gray-100:#f3f4f6;--gray-200:#e5e7eb;--gray-400:#9ca3af;--gray-600:#4b5563;--gray-700:#374151;--gray-900:#111827;--shadow-sm:0 1px 3px 0 rgba(0,0,0,0.1);--shadow-md:0 4px 6px -1px rgba(0,0,0,0.1);--shadow-lg:0 10px 15px -3px rgba(0,0,0,0.1);--shadow-xl:0 20px 25px -5px rgba(0,0,0,0.1);--shadow-2xl:0 25px 50px -12px rgba(0,0,0,0.25);--shadow-green:0 10px 30px rgba(16,185,129,0.25);font-family:'Inter',ui-sans-serif,system-ui,-apple-system,sans-serif}
+    *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{background:var(--white);color:var(--gray-900);line-height:1.6;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+    .navbar{position:fixed;top:0;left:0;right:0;background:rgba(255,255,255,0.8);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(0,0,0,0.06);z-index:100;transition:all 0.3s ease}
+    .navbar.scrolled{background:rgba(255,255,255,0.95);box-shadow:var(--shadow-md)}
+    .nav-container{max-width:1320px;margin:0 auto;padding:18px 32px;display:flex;align-items:center;justify-content:space-between}
+    .logo{display:flex;align-items:center;gap:12px;text-decoration:none;transition:transform 0.3s ease}
+    .logo:hover{transform:scale(1.02)}
+    .logo img{width:44px;height:44px;border-radius:10px;object-fit:cover}
+    .logo-text h1{font-size:1.375rem;font-weight:900;color:var(--gray-900);margin:0;letter-spacing:-0.02em}
+    .logo-text p{font-size:0.75rem;color:var(--gray-600);margin:0;font-weight:500}
+    .nav-links{display:flex;align-items:center;gap:36px}
+    .nav-links a{color:var(--gray-700);text-decoration:none;font-weight:600;font-size:0.9375rem;transition:color 0.2s;position:relative}
+    .nav-links a:hover{color:var(--green-600)}
+    .nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:linear-gradient(90deg,var(--green-500),var(--green-600));transition:width 0.3s ease}
+    .nav-links a:hover::after{width:100%}
+    .btn-nav{background:linear-gradient(135deg,var(--green-500),var(--green-600));color:white;padding:11px 26px;border-radius:10px;font-weight:700;transition:all 0.3s ease;box-shadow:var(--shadow-green)}
+    .btn-nav:hover{transform:translateY(-2px);box-shadow:0 15px 35px rgba(16,185,129,0.35)}
+    .btn-nav::after{display:none}
+    .menu-toggle{display:none;background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--gray-900)}
+    .hero{padding:140px 32px 80px;background:linear-gradient(135deg,#ffffff 0%,#f0fdfa 50%,#ecfdf5 100%);position:relative;overflow:hidden}
+    .hero::before{content:'';position:absolute;top:-40%;right:-15%;width:700px;height:700px;background:radial-gradient(circle,rgba(16,185,129,0.12),transparent 65%);border-radius:50%;animation:float 12s ease-in-out infinite}
+    .hero::after{content:'';position:absolute;bottom:-35%;left:-10%;width:600px;height:600px;background:radial-gradient(circle,rgba(16,185,129,0.1),transparent 65%);border-radius:50%;animation:float 15s ease-in-out infinite reverse}
+    .hero-container{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1.15fr 1fr;gap:60px;align-items:center;position:relative;z-index:1}
+    .hero-content{animation:fadeInUp 0.9s ease-out}
+    .hero-badge{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--green-50),var(--green-100));color:var(--green-800);padding:10px 20px;border-radius:50px;font-size:0.875rem;font-weight:700;margin-bottom:28px;border:1px solid var(--green-200);box-shadow:var(--shadow-sm)}
+    .hero-badge::before{content:'✓';color:var(--green-600);font-weight:900}
+    .hero-title{font-size:3.5rem;font-weight:900;line-height:1.08;color:var(--gray-900);margin-bottom:24px;letter-spacing:-0.03em}
+    .hero-title span{background:linear-gradient(135deg,var(--green-600),var(--green-700));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;position:relative;display:inline-block}
+    .hero-description{font-size:1.1875rem;color:var(--gray-600);margin-bottom:32px;line-height:1.75;max-width:540px}
+    .hero-buttons{display:flex;gap:16px;flex-wrap:wrap}
+    .btn{padding:14px 32px;border-radius:12px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:10px;transition:all 0.3s cubic-bezier(0.4,0,0.2,1);font-size:1rem;border:none;cursor:pointer}
+    .btn-primary{background:linear-gradient(135deg,var(--green-500),var(--green-600));color:white;box-shadow:var(--shadow-green)}
+    .btn-primary:hover{transform:translateY(-3px);box-shadow:0 20px 40px rgba(16,185,129,0.4)}
+    .btn-secondary{background:white;color:var(--green-700);border:2px solid var(--gray-200);box-shadow:var(--shadow-sm)}
+    .btn-secondary:hover{border-color:var(--green-500);transform:translateY(-2px);box-shadow:var(--shadow-lg);background:var(--green-50)}
+    .hero-image{position:relative;animation:fadeInRight 1.1s ease-out}
+    .hero-image-wrapper{position:relative;border-radius:24px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,0.2);transition:transform 0.5s cubic-bezier(0.4,0,0.2,1)}
+    .hero-image-wrapper:hover{transform:scale(1.03) rotate(-1deg)}
+    .hero-image-wrapper img{width:100%;height:auto;display:block}
+    .hero-image-wrapper::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(16,185,129,0.15),transparent 50%);z-index:1;pointer-events:none}
+    .hero-image-wrapper::after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 80px rgba(0,0,0,0.1);border-radius:24px;pointer-events:none}
+    .features{padding:100px 32px;background:white}
+    .section-header{text-align:center;max-width:720px;margin:0 auto 64px}
+    .section-badge{display:inline-block;background:var(--green-100);color:var(--green-800);padding:8px 18px;border-radius:50px;font-size:0.875rem;font-weight:700;margin-bottom:20px;border:1px solid var(--green-200)}
+    .section-title{font-size:2.75rem;font-weight:900;color:var(--gray-900);margin-bottom:18px;letter-spacing:-0.02em}
+    .section-description{font-size:1.125rem;color:var(--gray-600);line-height:1.8}
+    .features-grid{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+    .feature-card{background:linear-gradient(135deg,var(--gray-50),var(--white));padding:40px;border-radius:20px;box-shadow:var(--shadow-sm);border:1px solid var(--gray-200);transition:all 0.4s cubic-bezier(0.4,0,0.2,1);position:relative;overflow:hidden}
+    .feature-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--green-500),var(--green-600));transform:scaleX(0);transform-origin:left;transition:transform 0.4s ease}
+    .feature-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-2xl);border-color:var(--green-300);background:white}
+    .feature-card:hover::before{transform:scaleX(1)}
+    .feature-icon{font-size:2.5rem;margin-bottom:20px;display:inline-block;transition:transform 0.3s ease}
+    .feature-card:hover .feature-icon{transform:scale(1.15) rotate(5deg)}
+    .feature-title{font-size:1.5rem;font-weight:800;color:var(--gray-900);margin-bottom:12px;letter-spacing:-0.01em}
+    .feature-description{color:var(--gray-600);line-height:1.75;font-size:1.0625rem}
+    .how-it-works{padding:100px 32px;background:linear-gradient(to bottom,var(--gray-50),white)}
+    .steps-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+    .step-card{background:white;padding:36px;border-radius:20px;border:1px solid var(--gray-200);transition:all 0.4s ease;position:relative;overflow:hidden;box-shadow:var(--shadow-sm)}
+    .step-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--green-500),var(--green-700));transform:scaleX(0);transition:transform 0.4s ease}
+    .step-card:hover{background:linear-gradient(135deg,var(--green-50),white);box-shadow:var(--shadow-xl);transform:translateY(-6px);border-color:var(--green-300)}
+    .step-card:hover::before{transform:scaleX(1)}
+    .step-number{width:60px;height:60px;background:linear-gradient(135deg,var(--green-500),var(--green-700));color:white;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.875rem;font-weight:900;margin-bottom:20px;transition:all 0.3s ease;box-shadow:var(--shadow-green)}
+    .step-card:hover .step-number{transform:scale(1.12) rotate(-5deg);box-shadow:0 12px 30px rgba(16,185,129,0.5)}
+    .step-title{font-size:1.375rem;font-weight:800;color:var(--gray-900);margin-bottom:12px;letter-spacing:-0.01em}
+    .step-description{color:var(--gray-600);line-height:1.75;font-size:1.0625rem}
+    .pricing{padding:100px 32px;background:white}
+    .pricing-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+    .pricing-card{background:white;padding:44px;border-radius:20px;border:2px solid var(--gray-200);transition:all 0.4s ease;position:relative;overflow:hidden}
+    .pricing-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-2xl);border-color:var(--green-500)}
+    .pricing-card.featured{border-color:var(--green-500);background:linear-gradient(135deg,var(--green-50),white);box-shadow:var(--shadow-xl)}
+    .pricing-card.featured::before{content:'MOST POPULAR';position:absolute;top:20px;right:-35px;background:linear-gradient(135deg,var(--green-500),var(--green-600));color:white;padding:6px 40px;font-size:0.75rem;font-weight:800;transform:rotate(45deg);letter-spacing:0.5px}
+    .pricing-header{margin-bottom:28px}
+    .pricing-name{font-size:1.25rem;font-weight:800;color:var(--gray-900);margin-bottom:8px}
+    .pricing-price{font-size:3rem;font-weight:900;color:var(--gray-900);margin-bottom:8px}
+    .pricing-price span{font-size:1.125rem;font-weight:600;color:var(--gray-600)}
+    .pricing-description{color:var(--gray-600);font-size:0.9375rem}
+    .pricing-features{list-style:none;margin-bottom:32px}
+    .pricing-features li{padding:12px 0;border-bottom:1px solid var(--gray-200);color:var(--gray-700);font-size:0.9375rem;display:flex;align-items:center;gap:12px}
+    .pricing-features li:last-child{border-bottom:none}
+    .pricing-features li::before{content:'✓';color:var(--green-600);font-weight:900;font-size:1.125rem}
+    .pricing-btn{width:100%;justify-content:center;padding:14px 32px;border-radius:12px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:10px;transition:all 0.3s ease;font-size:1rem;border:2px solid var(--green-500);background:white;color:var(--green-700);cursor:pointer}
+    .pricing-btn:hover{background:var(--green-500);color:white;transform:translateY(-2px);box-shadow:var(--shadow-green)}
+    .pricing-card.featured .pricing-btn{background:linear-gradient(135deg,var(--green-500),var(--green-600));color:white;border:none}
+    .pricing-card.featured .pricing-btn:hover{box-shadow:0 20px 40px rgba(16,185,129,0.4)}
+    .platform{padding:90px 32px;background:linear-gradient(135deg,var(--green-50),var(--green-100));text-align:center;position:relative;overflow:hidden}
+    .platform::before{content:'';position:absolute;top:-30%;left:-10%;width:500px;height:500px;background:radial-gradient(circle,rgba(255,255,255,0.5),transparent 70%);border-radius:50%}
+    .platform-content{position:relative;z-index:1}
+    .platform-icons{display:flex;justify-content:center;gap:60px;margin-top:48px;flex-wrap:wrap}
+    .platform-icon{width:110px;height:110px;background:white;border-radius:24px;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-lg);transition:all 0.4s cubic-bezier(0.4,0,0.2,1);border:1px solid var(--gray-200)}
+    .platform-icon:hover{transform:translateY(-12px) scale(1.05);box-shadow:0 25px 50px rgba(0,0,0,0.15)}
+    .platform-icon img{width:60px;height:60px;object-fit:contain}
+    .countdown{padding:80px 24px;background:linear-gradient(135deg,var(--green-600),var(--green-700));color:white;text-align:center;position:relative;overflow:hidden}
+    .countdown::before{content:'';position:absolute;top:-50%;right:-20%;width:800px;height:800px;background:radial-gradient(circle,rgba(255,255,255,0.1),transparent 70%);border-radius:50%}
+    .countdown-content{position:relative;z-index:1;max-width:800px;margin:0 auto}
+    .countdown h2{font-size:2.25rem;font-weight:800;margin-bottom:14px}
+    .countdown p{font-size:1.125rem;margin-bottom:40px;opacity:0.95}
+    .countdown-timer{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin-bottom:50px}
+    .countdown-box{background:rgba(255,255,255,0.15);backdrop-filter:blur(10px);padding:24px 32px;border-radius:12px;border:1px solid rgba(255,255,255,0.2);min-width:100px}
+    .countdown-number{font-size:3rem;font-weight:800;line-height:1;margin-bottom:8px;display:block}
+    .countdown-label{font-size:0.875rem;text-transform:uppercase;letter-spacing:1px;opacity:0.9}
+    .download-buttons{display:flex;justify-content:center;gap:18px;flex-wrap:wrap}
+    .download-buttons a{display:inline-block;transition:all 0.3s ease}
+    .download-buttons img{height:52px;display:block;cursor:pointer}
+    .download-buttons a:hover{transform:scale(1.08) translateY(-3px)}
+    .modal{display:none;position:fixed;z-index:1000;left:0;top:0;width:100%;height:100%;background:rgba(0,0,0,0.6);backdrop-filter:blur(5px);animation:fadeIn 0.3s ease}
+    .modal.active{display:flex;align-items:center;justify-content:center}
+    .modal-content{background:white;padding:48px;border-radius:24px;max-width:540px;width:90%;max-height:90vh;overflow-y:auto;box-shadow:var(--shadow-2xl);animation:slideUp 0.4s ease;position:relative}
+    .modal-close{position:absolute;top:20px;right:20px;background:var(--gray-100);border:none;font-size:1.75rem;width:40px;height:40px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.3s ease;color:var(--gray-600)}
+    .modal-close:hover{background:var(--gray-200);transform:rotate(90deg)}
+    .modal-title{font-size:2rem;font-weight:900;color:var(--gray-900);margin-bottom:12px;letter-spacing:-0.02em}
+    .modal-subtitle{color:var(--gray-600);margin-bottom:32px;font-size:1.0625rem}
+    .form-group{margin-bottom:24px}
+    .form-label{display:block;font-weight:600;color:var(--gray-900);margin-bottom:8px;font-size:0.9375rem}
+    .form-input,.form-textarea{width:100%;padding:14px 16px;border:2px solid var(--gray-200);border-radius:10px;font-size:1rem;font-family:inherit;transition:all 0.3s ease}
+    .form-input:focus,.form-textarea:focus{outline:none;border-color:var(--green-500);box-shadow:0 0 0 3px rgba(16,185,129,0.1)}
+    .form-textarea{resize:vertical;min-height:120px}
+    .form-submit{width:100%;padding:14px 32px;background:linear-gradient(135deg,var(--green-500),var(--green-600));color:white;border:none;border-radius:12px;font-weight:700;font-size:1rem;cursor:pointer;transition:all 0.3s ease;box-shadow:var(--shadow-green)}
+    .form-submit:hover{transform:translateY(-2px);box-shadow:0 15px 35px rgba(16,185,129,0.4)}
+    .form-checkbox{display:flex;align-items:flex-start;gap:10px;margin-bottom:24px}
+    .form-checkbox input{margin-top:4px}
+    .form-checkbox label{font-size:0.875rem;color:var(--gray-600);line-height:1.6}
+    .form-checkbox a{color:var(--green-600);text-decoration:none}
+    .form-checkbox a:hover{text-decoration:underline}
+    .success-message{background:var(--green-50);border:2px solid var(--green-500);color:var(--green-800);padding:16px;border-radius:10px;margin-bottom:24px;font-weight:600;text-align:center}
+    .cta{padding:0;background:white}
+    .cta-card{max-width:100%;margin:0;background:linear-gradient(135deg,var(--green-50),var(--green-100));padding:80px 32px;border-radius:0;display:flex;align-items:center;justify-content:center;gap:40px;box-shadow:none;border:none;border-top:1px solid var(--green-200);border-bottom:1px solid var(--green-200);position:relative;overflow:hidden}
+    .cta-card::before{content:'';position:absolute;top:-50%;right:-20%;width:400px;height:400px;background:radial-gradient(circle,rgba(16,185,129,0.15),transparent 70%);border-radius:50%}
+    .cta-card-inner{max-width:1280px;width:100%;display:flex;align-items:center;justify-content:space-between;gap:40px}
+    .cta-content{position:relative;z-index:1}
+    .cta-content h2{font-size:2.25rem;font-weight:900;color:var(--gray-900);margin-bottom:14px;letter-spacing:-0.02em}
+    .cta-content p{font-size:1.125rem;color:var(--gray-600);line-height:1.7}
+    .cta-buttons{display:flex;gap:16px;flex-wrap:wrap;position:relative;z-index:1}
+    footer{background:var(--gray-900);color:var(--gray-400);padding:60px 32px 28px}
+    .footer-container{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:50px;margin-bottom:40px}
+    .footer-brand h3{color:white;font-size:1.5rem;font-weight:900;margin-bottom:12px;letter-spacing:-0.01em}
+    .footer-brand p{line-height:1.75;max-width:320px;font-size:0.9375rem}
+    .footer-section h4{color:white;font-weight:800;margin-bottom:16px;font-size:1rem}
+    .footer-links{list-style:none}
+    .footer-links li{margin-bottom:12px;font-size:0.9375rem}
+    .footer-links a{color:var(--gray-400);text-decoration:none;transition:color 0.2s}
+    .footer-links a:hover{color:var(--green-500)}
+    .footer-bottom{border-top:1px solid rgba(255,255,255,0.1);padding-top:28px;text-align:center;color:var(--gray-500);font-size:0.875rem}
+    @keyframes fadeInUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes fadeInRight{from{opacity:0;transform:translateX(50px)}to{opacity:1;transform:translateX(0)}}
+    @keyframes float{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-25px) rotate(2deg)}}
+    @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+    @keyframes slideUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+    @media (max-width:1024px){.hero-container{grid-template-columns:1fr;gap:50px;text-align:center}.hero-title{font-size:3rem}.hero-description{max-width:100%;margin-left:auto;margin-right:auto}.hero-buttons{justify-content:center}.features-grid{grid-template-columns:1fr;gap:20px}.steps-grid{grid-template-columns:1fr;gap:20px}.pricing-grid{grid-template-columns:1fr;gap:24px}.footer-container{grid-template-columns:1fr 1fr;gap:40px}}
+    @media (max-width:768px){.navbar{padding:14px 24px}.nav-links{position:absolute;top:100%;left:0;right:0;background:white;flex-direction:column;padding:24px;gap:20px;box-shadow:var(--shadow-lg);display:none;border-top:1px solid var(--gray-200)}.nav-links.active{display:flex}.menu-toggle{display:block}.hero{padding:120px 24px 60px}.hero-title{font-size:2.5rem}.hero-description{font-size:1.0625rem}.section-title{font-size:2.25rem}.feature-card{padding:32px}.step-card{padding:32px}.modal-content{padding:32px}.cta-card{flex-direction:column;text-align:center;padding:60px 24px}.cta-card-inner{flex-direction:column;text-align:center}.cta-buttons{width:100%;flex-direction:column}.cta-buttons .btn{width:100%;justify-content:center}.footer-container{grid-template-columns:1fr}}
+    @media (max-width:480px){.hero-title{font-size:2rem}.hero-buttons{flex-direction:column;width:100%}.btn{width:100%;justify-content:center}.countdown h2{font-size:2.25rem}.countdown-timer{gap:16px}.countdown-box{padding:20px 24px;min-width:80px}.countdown-number{font-size:2.5rem}}
+  </style>
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo">
+        <img src="https://i.ibb.co/Pv3PMqDm/images.jpg" alt="SecurPoint">
+        <div class="logo-text">
+          <h1>SecurPoint</h1>
+          <p>Reassuring safety for your vaulable assets</p>
+        </div>
+      </a>
+      <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#features" onclick="closeMenu()">Features</a>
+        <a href="#how" onclick="closeMenu()">How It Works</a>
+        <a href="#pricing" onclick="closeMenu()">Pricing</a>
+        <a href="#countdown" onclick="closeMenu()">Launch</a>
+        <a href="#" class="btn-nav" onclick="event.preventDefault();openModal('signup');closeMenu()">Get Started</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-container">
+      <div class="hero-content">
+        <span class="hero-badge">Trusted • 99.9% uptime</span>
+        <h1 class="hero-title">Protect your valuable assets with <span>SecurPoint</span></h1>
+        <p class="hero-description">Prevent theft and unauthorized resale before they happen. Empower buyers to verify authenticity instantly with our secure verification platform.</p>
+        <div class="hero-buttons">
+          <a href="#" class="btn btn-primary" onclick="event.preventDefault();openModal('signup')">Try Free for 14 Days →</a>
+          <a href="#how" class="btn btn-secondary">How It Works</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <div class="hero-image-wrapper">
+          <img src="https://i.ibb.co/CKk7rjZQ/68312.jpg" alt="SecurPoint App Dashboard">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="features">
+    <div class="section-header">
+      <span class="section-badge">Why Choose SecurPoint</span>
+      <h2 class="section-title">Total Asset Security</h2>
+      <p class="section-description">Experience true peace of mind with SecurPoint all-in-one solution for asset protection, management, real-time tracking, and ownership verification</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🔒</div>
+        <h3 class="feature-title">Unique Digital Identity</h3>
+        <p class="feature-description">Each asset receives a unique reference ID that deters theft and prevents unauthorized resale by creating a verifiable chain of ownership.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📱</div>
+        <h3 class="feature-title">Register & Track Effortlessly</h3>
+        <p class="feature-description">Manage all your valuable assets, from vehicles to electronics, in one intuitive dashboard. Quick registration takes just minutes.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">✓</div>
+        <h3 class="feature-title">Instant Buyer Verification</h3>
+        <p class="feature-description">Buyers can verify authenticity in seconds using the SecurPoint reference ID via web or mobile, building trust in every transaction.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🛡️</div>
+        <h3 class="feature-title">Lock Status Protection</h3>
+        <p class="feature-description">Control your asset's availability status. Lock items to prevent unauthorized sales and unlock them when you're ready to sell legitimately.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="how-it-works">
+    <div class="section-header">
+      <span class="section-badge">Simple Process</span>
+      <h2 class="section-title">How SecurPoint Works</h2>
+      <p class="section-description">Protect your valuable assets in four straightforward steps. Simple, secure, and effective.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-number">1</div>
+        <h3 class="step-title">Register Your Assets</h3>
+        <p class="step-description">Register your valuable assets on the SecurPoint platform within minutes</p>
+      </div>
+      <div class="step-card">
+        <div class="step-number">2</div>
+        <h3 class="step-title">Receive Digital ID</h3>
+        <p class="step-description">Each asset is assigned a unique, traceable SecurPoint reference ID that serves as its digital fingerprint.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-number">3</div>
+        <h3 class="step-title">Asset Verification</h3>
+        <p class="step-description">Prospective buyers can verify asset legitimacy and ownership status instantly using the reference ID through our mobile app or website.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-number">4</div>
+        <h3 class="step-title">Manage Lock Status</h3>
+        <p class="step-description">Control whether items are available for sale. Locked items alert buyers to potential theft, while unlocked items confirm legitimate transactions.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing" class="pricing">
+    <div class="section-header">
+      <span class="section-badge">Flexible Plans</span>
+      <h2 class="section-title">Choose Your Protection Plan</h2>
+      <p class="section-description">Start with a free trial and scale as your needs grow. All plans include our core security features.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <div class="pricing-header">
+          <h3 class="pricing-name">Starter</h3>
+          <div class="pricing-price">$9<span>/month</span></div>
+          <p class="pricing-description">Perfect for individuals with a few valuable items</p>
+        </div>
+        <ul class="pricing-features">
+          <li>Up to 10 assets</li>
+          <li>Digital ID generation</li>
+          <li>Basic verification</li>
+          <li>Mobile app access</li>
+          <li>Email support</li>
+        </ul>
+        <button class="pricing-btn" onclick="openModal('signup')">Start Free Trial</button>
+      </div>
+      <div class="pricing-card featured">
+        <div class="pricing-header">
+          <h3 class="pricing-name">Professional</h3>
+          <div class="pricing-price">$24<span>/month</span></div>
+          <p class="pricing-description">Ideal for small businesses and collectors</p>
+        </div>
+        <ul class="pricing-features">
+          <li>Up to 50 assets</li>
+          <li>Advanced verification</li>
+          <li>Lock/unlock controls</li>
+          <li>Priority support</li>
+          <li>Analytics dashboard</li>
+          <li>Bulk registration</li>
+        </ul>
+        <button class="pricing-btn" onclick="openModal('signup')">Start Free Trial</button>
+      </div>
+      <div class="pricing-card">
+        <div class="pricing-header">
+          <h3 class="pricing-name">Enterprise</h3>
+          <div class="pricing-price">$99<span>/month</span></div>
+          <p class="pricing-description">For large organizations with extensive needs</p>
+        </div>
+        <ul class="pricing-features">
+          <li>Unlimited assets</li>
+          <li>API access</li>
+          <li>Custom integrations</li>
+          <li>Dedicated support</li>
+          <li>Advanced analytics</li>
+          <li>Multi-user accounts</li>
+          <li>White-label options</li>
+        </ul>
+        <button class="pricing-btn" onclick="openModal('contact')">Start Free Trial</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="platform">
+    <div class="platform-content">
+      <div class="section-header">
+        <span class="section-badge">Cross-Platform</span>
+        <h2 class="section-title">Available on Andriod & iOS </h2>
+        <p class="section-description">Access SecurPoint seamlessly on Android and iOS. Manage and verify your assets anytime, anywhere.</p>
+      </div>
+      <div class="platform-icons">
+        <div class="platform-icon">
+          <img src="https://cdn-icons-png.flaticon.com/512/226/226770.png" alt="Android Platform">
+        </div>
+        <div class="platform-icon">
+          <img src="https://cdn-icons-png.flaticon.com/512/731/731985.png" alt="iOS Platform">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="countdown" class="countdown">
+    <div class="countdown-content">
+      <h2>Download the SecurPoint App</h2>
+      <p>SecurPoint is coming! Safegaurd your assets with our revolutionary digital security solution.</p>
+      <div class="countdown-timer" id="countdownTimer">
+        <div class="countdown-box">
+          <span class="countdown-number" id="days">00</span>
+          <span class="countdown-label">Days</span>
+        </div>
+        <div class="countdown-box">
+          <span class="countdown-number" id="hours">00</span>
+          <span class="countdown-label">Hours</span>
+        </div>
+        <div class="countdown-box">
+          <span class="countdown-number" id="minutes">00</span>
+          <span class="countdown-label">Minutes</span>
+        </div>
+        <div class="countdown-box">
+          <span class="countdown-number" id="seconds">00</span>
+          <span class="countdown-label">Seconds</span>
+        </div>
+      </div>
+      <div class="download-buttons">
+        <a href="#"><img src="https://developer.android.com/images/brand/en_generic_rgb_wo_45.png" alt="Google Play"></a>
+        <a href="#"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="App Store"></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="get-started" class="cta">
+    <div class="cta-card">
+      <div class="cta-card-inner">
+        <div class="cta-content">
+          <h2>Start Protecting What Matters</h2>
+          <p>Sign up now – try SecurPoint free for 14 days and experience calm confidence.</p>
+        </div>
+        <div class="cta-buttons">
+          <a href="#" class="btn btn-primary" onclick="event.preventDefault();openModal('signup')">Create Account</a>
+          <a href="#" class="btn btn-secondary" onclick="event.preventDefault();openModal('contact')">Contact Us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-container">
+      <div class="footer-brand">
+        <h3>SecurPoint</h3>
+        <p>Secure your valuables with our cutting-edge technology</p>
+      </div>
+      <div class="footer-section">
+        <h4>Product</h4>
+        <ul class="footer-links">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#how">How it Works</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#countdown">Launch</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Company</h4>
+        <ul class="footer-links">
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Press</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Contact</h4>
+        <ul class="footer-links">
+          <li><a href="mailto:support@infoslice.co.uk">support@infoslice.co.uk</a></li>
+          <li>Infoslice Ltd</li>
+          <li>Bradford</li>
+          <li>United Kingdom</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © <span id="year">2025</span> SecurPoint – All rights reserved
+    </div>
+  </footer>
+
+  <div id="signupModal" class="modal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('signup')">&times;</button>
+      <h2 class="modal-title">Create Your Account</h2>
+      <p class="modal-subtitle">Start protecting your valuable assets today with a 14-day free trial</p>
+      <div id="signupSuccess" class="success-message" style="display:none">Account created successfully! Check your email to verify your account.</div>
+      <form id="signupForm" onsubmit="handleSignup(event)">
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input type="text" class="form-input" placeholder="John Smith" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" class="form-input" placeholder="john@example.com" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" class="form-input" placeholder="Create a strong password" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone Number (Optional)</label>
+          <input type="tel" class="form-input" placeholder="+44 7XXX XXXXXX">
+        </div>
+        <div class="form-checkbox">
+          <input type="checkbox" id="terms" required>
+          <label for="terms">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></label>
+        </div>
+        <button type="submit" class="form-submit">Create Account & Start Trial</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="contactModal" class="modal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('contact')">&times;</button>
+      <h2 class="modal-title">Get in Touch</h2>
+      <p class="modal-subtitle">Have questions? We'd love to hear from you. Send us a message and we'll respond as soon as possible.</p>
+      <div id="contactSuccess" class="success-message" style="display:none">Thank you! Your message has been sent successfully. We'll get back to you soon.</div>
+      <form id="contactForm" onsubmit="handleContact(event)">
+        <div class="form-group">
+          <label class="form-label">Name</label>
+          <input type="text" class="form-input" placeholder="Your name" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-input" placeholder="your.email@example.com" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Subject</label>
+          <input type="text" class="form-input" placeholder="How can we help?" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Message</label>
+          <textarea class="form-textarea" placeholder="Tell us more about your inquiry..." required></textarea>
+        </div>
+        <button type="submit" class="form-submit">Send Message</button>
+      </form>
+      <div style="margin-top:24px;padding-top:24px;border-top:1px solid var(--gray-200);text-align:center">
+        <p style="color:var(--gray-600);font-size:0.9375rem;margin-bottom:8px">Or email us directly at:</p>
+        <a href="mailto:support@infoslice.co.uk" style="color:var(--green-600);font-weight:600;text-decoration:none;font-size:1.0625rem">support@infoslice.co.uk</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent=new Date().getFullYear();
+    function toggleMenu(){document.getElementById('navLinks').classList.toggle('active')}
+    function closeMenu(){document.getElementById('navLinks').classList.remove('active')}
+    function openModal(type){if(type==='signup'){document.getElementById('signupModal').classList.add('active');document.body.style.overflow='hidden'}else if(type==='contact'){document.getElementById('contactModal').classList.add('active');document.body.style.overflow='hidden'}}
+    function closeModal(type){if(type==='signup'){document.getElementById('signupModal').classList.remove('active')}else if(type==='contact'){document.getElementById('contactModal').classList.remove('active')}document.body.style.overflow='auto'}
+    window.onclick=function(event){const signupModal=document.getElementById('signupModal');const contactModal=document.getElementById('contactModal');if(event.target===signupModal){closeModal('signup')}else if(event.target===contactModal){closeModal('contact')}}
+    function handleSignup(event){event.preventDefault();document.getElementById('signupSuccess').style.display='block';document.getElementById('signupForm').reset();setTimeout(()=>{document.getElementById('signupSuccess').style.display='none';closeModal('signup')},3000)}
+    function handleContact(event){event.preventDefault();document.getElementById('contactSuccess').style.display='block';document.getElementById('contactForm').reset();setTimeout(()=>{document.getElementById('contactSuccess').style.display='none'},5000)}
+    window.addEventListener('scroll',function(){const navbar=document.getElementById('navbar');if(window.scrollY>50){navbar.classList.add('scrolled')}else{navbar.classList.remove('scrolled')}});
+    function updateCountdown(){const launchDate=new Date('January 22, 2026 23:59:59').getTime();const now=new Date().getTime();const distance=launchDate-now;if(distance>0){const days=Math.floor(distance/(1000*60*60*24));const hours=Math.floor((distance%(1000*60*60*24))/(1000*60*60));const minutes=Math.floor((distance%(1000*60*60))/(1000*60));const seconds=Math.floor((distance%(1000*60))/1000);document.getElementById('days').textContent=String(days).padStart(2,'0');document.getElementById('hours').textContent=String(hours).padStart(2,'0');document.getElementById('minutes').textContent=String(minutes).padStart(2,'0');document.getElementById('seconds').textContent=String(seconds).padStart(2,'0')}else{document.getElementById('days').textContent='00';document.getElementById('hours').textContent='00';document.getElementById('minutes').textContent='00';document.getElementById('seconds').textContent='00'}}
+    updateCountdown();setInterval(updateCountdown,1000);
+    document.querySelectorAll('a[href^="#"]').forEach(anchor=>{anchor.addEventListener('click',function(e){e.preventDefault();const target=document.querySelector(this.getAttribute('href'));if(target){closeMenu();target.scrollIntoView({behavior:'smooth',block:'start'})}})});
+  </script>
+</body>
+</html>
